@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import axios from "axios";
+import { API_BASE } from "../config";
 
 export default function ChatInterface() {
   const [prompt, setPrompt] = useState("");
@@ -21,7 +22,7 @@ export default function ChatInterface() {
     setIsQuerying(true);
 
     try {
-      const res = await axios.post("http://localhost:8000/api/chat", {
+      const res = await axios.post("${API_BASE}/chat", {
         prompt: query,
       });
       setMessages((prev) => [

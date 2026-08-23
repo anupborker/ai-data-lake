@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { API_BASE } from "../config";
 
 export default function FileUpload({ onUploadSuccess }) {
   const [file1, setFile1] = useState(null);
@@ -36,13 +37,9 @@ export default function FileUpload({ onUploadSuccess }) {
     setSuccessMsg("");
 
     try {
-      const response = await axios.post(
-        "http://localhost:8000/api/upload",
-        formData,
-        {
-          headers: { "Content-Type": "multipart/form-data" },
-        },
-      );
+      const response = await axios.post("${API_BASE}/upload", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
       setSuccessMsg(
         `Merged & indexed ${response.data.stats.total_rows} records into SQLite.`,
       );
