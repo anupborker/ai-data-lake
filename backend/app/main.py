@@ -207,3 +207,6 @@ def handle_chat_query(req: ChatRequest):
     except Exception as e:
         logger.error("Chat route unhandled exception: %s", str(e))
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Inference processing failed.")
+    @app.get("/")
+def health_check():
+    return {"status": "online", "message": "AI Data Lake API is running"}
