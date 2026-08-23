@@ -37,7 +37,6 @@ export default function FileUpload({ onUploadSuccess }) {
     setSuccessMsg("");
 
     try {
-      // FIXED: Used backticks (`) instead of double quotes (")
       const response = await axios.post(`${API_BASE}/upload`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
