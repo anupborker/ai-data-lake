@@ -1,7 +1,10 @@
 import React from "react";
 
 export default function FileList({ files, onQueryClick }) {
-  if (!files || files.length === 0) return null;
+  // Ensure files is strictly an Array with items before attempting render[cite: 2]
+  if (!files || !Array.isArray(files) || files.length === 0) {
+    return null;
+  }
 
   return (
     <section
@@ -92,61 +95,62 @@ export default function FileList({ files, onQueryClick }) {
             </tr>
           </thead>
           <tbody>
-            {files.map((file, idx) => (
-              <tr key={idx} style={{ borderBottom: "1px solid #f5f5f4" }}>
-                <td
-                  style={{
-                    padding: "12px 14px",
-                    fontSize: "14px",
-                    fontWeight: "600",
-                    color: "#292524",
-                  }}
-                >
-                  📄 {file.name}
-                </td>
-                <td
-                  style={{
-                    padding: "12px 14px",
-                    fontSize: "13px",
-                    color: "#78716c",
-                  }}
-                >
-                  {file.size_kb} KB
-                </td>
-                <td style={{ padding: "12px 14px" }}>
-                  <a
-                    href={file.download_url}
-                    target="_blank"
-                    rel="noreferrer"
+            {Array.isArray(files) &&
+              files.map((file, idx) => (
+                <tr key={idx} style={{ borderBottom: "1px solid #f5f5f4" }}>
+                  <td
                     style={{
-                      fontSize: "13px",
-                      color: "#b45309",
-                      textDecoration: "none",
+                      padding: "12px 14px",
+                      fontSize: "14px",
                       fontWeight: "600",
-                    }}
-                  >
-                    Open Raw File ↗
-                  </a>
-                </td>
-                <td style={{ padding: "12px 14px", textAlign: "right" }}>
-                  <button
-                    onClick={onQueryClick}
-                    style={{
-                      background: "#f5f5f4",
-                      border: "1px solid #d6d3d1",
                       color: "#292524",
-                      padding: "6px 12px",
-                      borderRadius: "8px",
-                      fontSize: "12px",
-                      fontWeight: "700",
-                      cursor: "pointer",
                     }}
                   >
-                    Query Lake 💬
-                  </button>
-                </td>
-              </tr>
-            ))}
+                    📄 {file.name}
+                  </td>
+                  <td
+                    style={{
+                      padding: "12px 14px",
+                      fontSize: "13px",
+                      color: "#78716c",
+                    }}
+                  >
+                    {file.size_kb} KB
+                  </td>
+                  <td style={{ padding: "12px 14px" }}>
+                    <a
+                      href={file.download_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{
+                        fontSize: "13px",
+                        color: "#b45309",
+                        textDecoration: "none",
+                        fontWeight: "600",
+                      }}
+                    >
+                      Open Raw File ↗
+                    </a>
+                  </td>
+                  <td style={{ padding: "12px 14px", textAlign: "right" }}>
+                    <button
+                      onClick={onQueryClick}
+                      style={{
+                        background: "#f5f5f4",
+                        border: "1px solid #d6d3d1",
+                        color: "#292524",
+                        padding: "6px 12px",
+                        borderRadius: "8px",
+                        fontSize: "12px",
+                        fontWeight: "700",
+                        cursor: "pointer",
+                      }}
+                    >
+                      Query Lake 💬
+                    </button>
+                  </td>
+                </tr>
+              ))}
           </tbody>
         </table>
       </div>
