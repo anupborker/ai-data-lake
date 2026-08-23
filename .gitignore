@@ -1,0 +1,15 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.env
+backend/uploads/*.csv
+backend/poc_database.db
+poc_database.db
+
+# Node / React
+node_modules/
+frontend/node_modules/
+build/
+frontend/build/
+.DS_Store

@@ -1,0 +1,10 @@
+**/node_modules/
+**/venv/
+**/build/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+.git/
+.env
+backend/uploads/*.csv
+backend/poc_database.db
