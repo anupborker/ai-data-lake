@@ -6,8 +6,6 @@ import MergedDataView from "./components/MergedDataView";
 import ChatInterface from "./components/ChatInterface";
 import { API_BASE } from "./config";
 
-const API_BASE = process.env.REACT_APP_API_BASE || "http://localhost:8000/api";
-
 export default function App() {
   const [activeTab, setActiveTab] = useState("main"); // 'main' | 'db1' | 'db2'
   const [files, setFiles] = useState([]);

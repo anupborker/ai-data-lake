@@ -22,7 +22,8 @@ export default function ChatInterface() {
     setIsQuerying(true);
 
     try {
-      const res = await axios.post("${API_BASE}/chat", {
+      // FIXED: Used backticks (`) instead of double quotes (")
+      const res = await axios.post(`${API_BASE}/chat`, {
         prompt: query,
       });
       setMessages((prev) => [
